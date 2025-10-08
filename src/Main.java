@@ -25,6 +25,8 @@ public class Main {
                 .addStep(new ChangeLeggings(Leggings.GoldLeggings))
                 .addStep(new ChangeHead(Head.TurtleHelmet))
                 .addStep(new ShowLook())
+                .addStep(new ShowLook())
+                .addStep(new ShowLook())
                 .execute(playerContext);
 
         System.out.println("----------------");

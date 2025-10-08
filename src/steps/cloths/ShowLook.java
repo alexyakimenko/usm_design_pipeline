@@ -13,5 +13,7 @@ public class ShowLook implements PipelineStep<PlayerContext> {
         System.out.println("Chestplate: " + player.chestplate.toString());
         System.out.println("Leggings: " + player.leggings.toString());
         System.out.println("Boots: " + player.boots.toString());
+
+        context.done();
     }
 }
