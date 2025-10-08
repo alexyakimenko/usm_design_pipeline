@@ -1,10 +1,10 @@
 package steps.cloths;
 
 import armour.Leggings;
-import context.Context;
+import context.PlayerContext;
 import pipeline.PipelineStep;
 
-public class ChangeLeggings implements PipelineStep {
+public class ChangeLeggings implements PipelineStep<PlayerContext> {
     private final Leggings leggings;
 
     public ChangeLeggings(Leggings leggings) {
@@ -12,7 +12,7 @@ public class ChangeLeggings implements PipelineStep {
     }
 
     @Override
-    public void execute(Context context) {
+    public void execute(PlayerContext context) {
         var player = context.player;
 
         player.leggings = this.leggings;

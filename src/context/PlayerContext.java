@@ -2,10 +2,10 @@ package context;
 
 import entities.Player;
 
-public class Context {
+public class PlayerContext {
     public Player player;
 
-    public Context(Player player){
+    public PlayerContext(Player player){
         this.player = player;
     }
 }

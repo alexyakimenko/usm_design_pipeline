@@ -1,8 +1,20 @@
 package pipeline;
 
-import context.Context;
+import context.PlayerContext;
 
-public interface Pipeline {
-    void execute(Context context);
-    Pipeline addStep(PipelineStep step);
+import java.util.ArrayList;
+
+public interface Pipeline<Context> {
+    ArrayList<PipelineStep<Context>> getSteps();
+
+    default Pipeline<Context> addStep(PipelineStep<Context> step) {
+        getSteps().add(step);
+        return this;
+    }
+
+    default void execute(Context context) {
+        for (PipelineStep<Context> step : getSteps()) {
+            step.execute(context);
+        }
+    }
 }

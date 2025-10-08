@@ -1,10 +1,10 @@
 package steps.cloths;
 
 import armour.Chestplate;
-import context.Context;
+import context.PlayerContext;
 import pipeline.PipelineStep;
 
-public class ChangeChestplate implements PipelineStep {
+public class ChangeChestplate implements PipelineStep<PlayerContext> {
     private final Chestplate chestplate;
 
     public ChangeChestplate(Chestplate chestplate) {
@@ -12,7 +12,7 @@ public class ChangeChestplate implements PipelineStep {
     }
 
     @Override
-    public void execute(Context context) {
+    public void execute(PlayerContext context) {
         var player = context.player;
 
         player.chestplate =  this.chestplate;

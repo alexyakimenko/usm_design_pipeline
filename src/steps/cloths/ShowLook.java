@@ -1,11 +1,11 @@
 package steps.cloths;
 
-import context.Context;
+import context.PlayerContext;
 import pipeline.PipelineStep;
 
-public class ShowLook implements PipelineStep {
+public class ShowLook implements PipelineStep<PlayerContext> {
     @Override
-    public void execute(Context context) {
+    public void execute(PlayerContext context) {
         var player = context.player;
 
         System.out.println("Player look:");

@@ -1,7 +1,5 @@
 package pipeline;
 
-import context.Context;
-
-public interface PipelineStep {
+public interface PipelineStep<Context> {
     void execute(Context context);
 }

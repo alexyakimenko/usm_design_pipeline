@@ -1,30 +1,22 @@
 package pipeline;
 
-import context.Context;
+import context.PlayerContext;
 
 import java.util.ArrayList;
 
-public class ClothsPipeline implements Pipeline {
-    private final ArrayList<PipelineStep> steps;
+public class ClothsPipeline implements Pipeline<PlayerContext> {
+    private final ArrayList<PipelineStep<PlayerContext>> steps;
 
     public ClothsPipeline() {
         this.steps = new ArrayList<>();
     }
 
-    public ClothsPipeline(ArrayList<PipelineStep> steps) {
+    public ClothsPipeline(ArrayList<PipelineStep<PlayerContext>> steps) {
         this.steps = steps;
     }
 
     @Override
-    public Pipeline addStep(PipelineStep step) {
-        steps.add(step);
-        return this;
-    }
-
-    @Override
-    public void execute(Context context) {
-        for (PipelineStep step : steps) {
-            step.execute(context);
-        }
+    public ArrayList<PipelineStep<PlayerContext>> getSteps() {
+        return this.steps;
     }
 }

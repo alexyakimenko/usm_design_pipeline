@@ -2,24 +2,41 @@ import armour.Boots;
 import armour.Chestplate;
 import armour.Head;
 import armour.Leggings;
-import context.Context;
+import context.PlayerContext;
+import context.VillagerContext;
 import entities.Player;
+import entities.Villager;
 import pipeline.ClothsPipeline;
+import pipeline.EmeraldsPipeline;
 import pipeline.Pipeline;
 import steps.cloths.*;
+import steps.payments.AddEmeralds;
+import steps.payments.ShowWealth;
 
 public class Main {
     public static void main(String[] args) {
         Player player = new Player("Alex");
-        Context context = new Context(player);
+        PlayerContext playerContext = new PlayerContext(player);
 
-        Pipeline clothsPipeline = new ClothsPipeline();
+        Pipeline<PlayerContext> clothsPipeline = new ClothsPipeline();
         clothsPipeline
                 .addStep(new ChangeBoots(Boots.DiamondBoots))
                 .addStep(new ChangeChestplate(Chestplate.IronChestplate))
                 .addStep(new ChangeLeggings(Leggings.GoldLeggings))
                 .addStep(new ChangeHead(Head.TurtleHelmet))
                 .addStep(new ShowLook())
-                .execute(context);
+                .execute(playerContext);
+
+        System.out.println("----------------");
+
+        Villager villager = new Villager();
+        VillagerContext villagerContext = new VillagerContext(villager);
+
+        Pipeline<VillagerContext> emeraldsPipeline = new EmeraldsPipeline();
+        emeraldsPipeline
+                .addStep(new AddEmeralds(300))
+                .addStep(new AddEmeralds(400))
+                .addStep(new ShowWealth())
+                .execute(villagerContext);
     }
 }
