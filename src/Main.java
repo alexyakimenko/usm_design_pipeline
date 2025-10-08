@@ -26,9 +26,9 @@ public class Main {
                 .addStep(new ChangeLeggings(Leggings.GoldLeggings))
                 .addStep(new ChangeHead(Head.TurtleHelmet))
                 .replaceFirstInstance(ChangeBoots.class, new ChangeHead(Head.DiamondHelmet))
-                .addStep(new ShowLook())
-                .addStep(new ShowLook())
-                .addStep(new ShowLook())
+                .addStep(ShowLook.getInstance())
+                .addStep(ShowLook.getInstance())
+                .addStep(ShowLook.getInstance())
                 .wrapAll(ChangeChestplate.class, Logging::new)
                 .insertAfter(ChangeHead.class, new ChangeBoots(Boots.DiamondBoots))
                 .execute(playerContext);

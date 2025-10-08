@@ -4,6 +4,14 @@ import context.PlayerContext;
 import pipeline.PipelineStep;
 
 public class ShowLook implements PipelineStep<PlayerContext> {
+    private static final ShowLook INSTANCE = new ShowLook();
+
+    private ShowLook() {}
+
+    public static ShowLook getInstance() {
+        return INSTANCE;
+    }
+
     @Override
     public void execute(PlayerContext context) {
         var player = context.player;
