@@ -10,6 +10,7 @@ import pipeline.ClothsPipeline;
 import pipeline.EmeraldsPipeline;
 import pipeline.Pipeline;
 import steps.cloths.*;
+import steps.logging.Logging;
 import steps.payments.AddEmeralds;
 import steps.payments.ShowWealth;
 
@@ -24,9 +25,12 @@ public class Main {
                 .addStep(new ChangeChestplate(Chestplate.IronChestplate))
                 .addStep(new ChangeLeggings(Leggings.GoldLeggings))
                 .addStep(new ChangeHead(Head.TurtleHelmet))
+                .replaceFirstInstance(ChangeBoots.class, new ChangeHead(Head.DiamondHelmet))
                 .addStep(new ShowLook())
                 .addStep(new ShowLook())
                 .addStep(new ShowLook())
+                .wrapAll(ChangeChestplate.class, Logging::new)
+                .insertAfter(ChangeHead.class, new ChangeBoots(Boots.DiamondBoots))
                 .execute(playerContext);
 
         System.out.println("----------------");

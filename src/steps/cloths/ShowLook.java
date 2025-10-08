@@ -9,10 +9,10 @@ public class ShowLook implements PipelineStep<PlayerContext> {
         var player = context.player;
 
         System.out.println("Player look:");
-        System.out.println("Head: " + player.head.toString());
-        System.out.println("Chestplate: " + player.chestplate.toString());
-        System.out.println("Leggings: " + player.leggings.toString());
-        System.out.println("Boots: " + player.boots.toString());
+        System.out.println("Head: " + player.head);
+        System.out.println("Chestplate: " + player.chestplate);
+        System.out.println("Leggings: " + player.leggings);
+        System.out.println("Boots: " + player.boots);
 
         context.done();
     }
